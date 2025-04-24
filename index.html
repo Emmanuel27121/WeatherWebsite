@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <header>
+        <h1>WEATHER</h1>
+    </header>
+
+    <main>
+        <div class="mainDisplay">
+            <!-- Left Side -->
+            <div class="leftSide">
+                <div class="weatherDisplay">
+                    <form class="weatherForm">
+                        <input type="text" class="cityInput" placeholder="Enter a City">
+                        <button type="submit" class="search">Search</button>
+                    </form>
+        
+                    <div class="weatherInfo">
+                        <div class="weatherIcon"></div>
+                        <h3 class="degree"></h3>
+                        <p class="dateTime"></p>
+                        <hr>
+                        <p class="weatherDescription "></p>
+                        <p class="feelsLike"></p>
+                        <h2 class="cityLocation"></h2>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Side -->
+             <div class="RightSide">
+                <h2>Today's Highlights</h2>
+                <div class="todayHighlights">
+                    <div class="UV Index">
+                        <p>UV Index</p>
+                        <h2 class="UVValue"></h2>
+                    </div>
+        
+                    <div class="WindStatus">
+                        <p>Wind Status</p>
+                        <h2 class="WValue"></h2>
+                    </div>
+        
+                    <div class="sun">
+                        <p>Sunrise & Sunset</p>
+                        <h2 class="riseValues"></h2>
+                        <h2 class="setValues"></h2>
+                    </div>
+        
+                    <div class="Humidity">
+                        <p>Humidity</p>
+                        <h2 class="HValue"></h2>
+                    </div>
+        
+                    <div class="Visibility">
+                        <p>Visibility</p>
+                        <h2 class="VValue"></h2>
+                    </div>
+        
+                    <div class="Airquality">
+                        <p>Air Quality</p>
+                        <h2 class="AQValue"></h2>
+                    </div>
+                </div>
+             </div>
+
+        </div>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
