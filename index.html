@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
     
 </head>
 <body>
@@ -20,6 +21,8 @@
                     <form class="weatherForm">
                         <input type="text" class="cityInput" placeholder="Enter a City">
                         <button type="submit" class="search">Search</button>
+
+                        <ul class="suggestions hidden"></ul>
                     </form>
         
                     <div class="weatherInfo">

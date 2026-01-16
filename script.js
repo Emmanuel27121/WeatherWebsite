@@ -60,7 +60,7 @@ function findCityInfo (event){
         console.log(data)
         let air = data.list[0].main.aqi;
         const airQualityLevels = [
-            '',            // index 0 not used (AQI starts from 1)
+            '',            
             'Good',
             'Fair',
             'Moderate',
@@ -77,3 +77,109 @@ function findCityInfo (event){
 }
 
 document.querySelector('.weatherForm').addEventListener('submit', findCityInfo);
+
+
+const suggestionsEl = document.querySelector('.suggestions');
+
+let debounceTimer = null;
+let activeIndex = -1;
+let lastResults = []; 
+
+function debounce(fn, delay = 300) {
+  return (...args) => {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => fn(...args), delay);
+  };
+}
+
+
+async function fetchCitySuggestions(query) {
+  const url = `https://api.openweathermap.org/geo/1.0/direct?q=${encodeURIComponent(query)}&limit=6&appid=${apiKey}`;
+  const res = await fetch(url);
+  if (!res.ok) return [];
+  return res.json();
+}
+
+function showSuggestions(items) {
+  lastResults = items;
+  activeIndex = -1;
+
+  if (!items.length) {
+    suggestionsEl.classList.add('hidden');
+    suggestionsEl.innerHTML = '';
+    return;
+  }
+
+  suggestionsEl.innerHTML = items.map((c, idx) => {
+    const label = `${c.name}${c.state ? ', ' + c.state : ''}, ${c.country}`;
+    return `<li data-idx="${idx}">${label}</li>`;
+  }).join('');
+
+  suggestionsEl.classList.remove('hidden');
+}
+
+function hideSuggestions() {
+  suggestionsEl.classList.add('hidden');
+  suggestionsEl.innerHTML = '';
+  activeIndex = -1;
+}
+
+const onType = debounce(async () => {
+  const q = searchCity.value.trim();
+
+  if (q.length < 3) {
+    hideSuggestions();
+    return;
+  }
+
+  const results = await fetchCitySuggestions(q);
+  showSuggestions(results);
+}, 300);
+
+
+searchCity.addEventListener('input', onType);
+
+
+suggestionsEl.addEventListener('click', (e) => {
+  const li = e.target.closest('li');
+  if (!li) return;
+
+  const idx = Number(li.dataset.idx);
+  const chosen = lastResults[idx];
+  if (!chosen) return;
+
+  
+  searchCity.value = `${chosen.name}${chosen.state ? ', ' + chosen.state : ''}, ${chosen.country}`;
+  hideSuggestions();
+  searchCity.focus();
+});
+
+searchCity.addEventListener('keydown', (e) => {
+  const items = [...suggestionsEl.querySelectorAll('li')];
+  if (suggestionsEl.classList.contains('hidden') || !items.length) return;
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    activeIndex = (activeIndex + 1) % items.length;
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    activeIndex = (activeIndex - 1 + items.length) % items.length;
+  } else if (e.key === 'Enter') {
+    // if dropdown is open and an item is active, choose it
+    if (activeIndex >= 0) {
+      e.preventDefault();
+      items[activeIndex].click();
+    }
+    return;
+  } else if (e.key === 'Escape') {
+    hideSuggestions();
+    return;
+  }
+
+  items.forEach((li, i) => li.classList.toggle('active', i === activeIndex));
+});
+
+// click outside closes dropdown
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.weatherForm')) hideSuggestions();
+});
