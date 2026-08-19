@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather</title>
+    <link rel="icon" href="images/icon.png" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
     
 </head>
 <body>
@@ -18,12 +18,14 @@
             <!-- Left Side -->
             <div class="leftSide">
                 <div class="weatherDisplay">
-                    <form class="weatherForm">
-                        <input type="text" class="cityInput" placeholder="Enter a City">
+                    <form class="weatherForm" id="weatherForm">
+                        <input type="text" class="cityInput" id="cityInput" placeholder="Enter a City">
                         <button type="submit" class="search">Search</button>
 
                         <ul class="suggestions hidden"></ul>
                     </form>
+
+                    <div class="recentSearches hidden" id="recentSearches" ></div>
         
                     <div class="weatherInfo">
                         <div class="weatherIcon"></div>
@@ -71,11 +73,21 @@
                         <h2 class="AQValue"></h2>
                     </div>
                 </div>
+                <h2>Weather Alerts</h2>
+                <div class="weatherAlerts">
+
+                </div>
+                <h2>Weekly Forecast</h2>
+                <div class = "weeklyForecast">
+                    
+                </div>
              </div>
 
         </div>
 
     </main>
+
+    <script src="config.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
